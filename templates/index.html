@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Date Calculator</title>
+</head>
+<body>
+    <form method="POST">
+        <h3>Date 1 (d, m, y):</h3>
+        <input type="number" name="dt1" placeholder="DD" required>
+        <input type="number" name="m1" placeholder="MM" required>
+        <input type="number" name="year1" placeholder="YYYY" required>
+
+        <h3>date 2 (d, m, y):</h3>
+        <input type="number" name="dt2" placeholder="DD" required>
+        <input type="number" name="m2" placeholder="MM" required>
+        <input type="number" name="year2" placeholder="YYYY" required>
+
+        <button type="submit">calculate Difference</button>
+    </form>
+
+    {% if difference is not none %}
+        <h2>The difference is {{ difference }} days.</h2>
+    {% endif %}
+</body>
+</html>
